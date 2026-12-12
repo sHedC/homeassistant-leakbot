@@ -10,7 +10,6 @@ from homeassistant.config_entries import (
     ConfigFlow,
     ConfigFlowResult,
     OptionsFlow,
-    CONN_CLASS_CLOUD_POLL,
 )
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME, CONF_SCAN_INTERVAL
 from homeassistant.core import callback
@@ -30,7 +29,6 @@ class LeakbotFlowHandler(ConfigFlow, domain=DOMAIN):
     """Config flow for Leakbot."""
 
     VERSION = 1
-    CONNECTION_CLASS = CONN_CLASS_CLOUD_POLL
 
     def __init__(self) -> None:
         """Initialize the Masterhterm Flow."""
