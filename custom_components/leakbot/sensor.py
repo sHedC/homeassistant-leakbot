@@ -117,8 +117,10 @@ async def async_setup_entry(
                 )
             )
 
-    async_add_devices(entities, True)
+    # Remove old entries before adding, and use the data from the first refresh
+    # instead of fetching everything again for each entity.
     coordinator.remove_old_entities(Platform.SENSOR)
+    async_add_devices(entities)
 
 
 class LeakbotSensor(LeakbotEntity, SensorEntity):
